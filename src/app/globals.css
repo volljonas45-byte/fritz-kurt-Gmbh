@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+:root {
+  --red:       #D0021B;
+  --red-dark:  #a80016;
+  --black:     #0D0D0D;
+  --white:     #FFFFFF;
+  --gray-50:   #F7F7F5;
+  --gray-100:  #EFEFED;
+  --gray-300:  #CCCCCA;
+  --gray-500:  #888885;
+  --gray-700:  #444441;
+  --font-sans: var(--font-geist-sans);
+}
+
+@theme inline {
+  --color-red:   var(--red);
+  --color-black: var(--black);
+  --color-white: var(--white);
+  --font-sans:   var(--font-geist-sans);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: #fff;
+  color: var(--black);
+  font-family: var(--font-geist-sans), 'Helvetica Neue', Arial, sans-serif;
+  overflow-x: hidden;
+  margin: 0;
+}
+
+::selection { background: var(--red); color: #fff; }
+
+::-webkit-scrollbar       { width: 3px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb { background: var(--red); }
+
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.animate-ticker { animation: ticker 28s linear infinite; }
