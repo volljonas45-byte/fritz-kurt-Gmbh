@@ -38,85 +38,52 @@ const pillars = [
   },
 ];
 
-const checks = [
-  "Zufriedenheitsgarantie",
-  "Professionell & qualifiziert",
-  "Präzise Testprozesse",
-  "Kompromisslose Qualität",
-];
-
 export default function Intro() {
   const ref = useRef<HTMLElement>(null);
   const v   = useInView(ref as React.RefObject<HTMLElement>);
 
   return (
-    <section ref={ref} className="bg-white py-20 lg:py-28">
+    <section ref={ref} className="bg-white py-24 lg:py-32">
       <div className="max-w-[1320px] mx-auto px-6 lg:px-10">
 
-        {/* ── Top two-column ── */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 mb-16 lg:mb-20 items-start">
-
-          {/* Left */}
-          <div style={{ opacity: v ? 1 : 0, transform: v ? "none" : "translateY(24px)", transition: "opacity .7s, transform .7s cubic-bezier(.16,1,.3,1)" }}>
-            <div className="flex items-center gap-2 mb-4">
-              <span className="w-2 h-2 bg-[#D0021B] shrink-0" />
-              <span className="text-[11px] font-bold tracking-[0.35em] uppercase text-[#D0021B]">Was wir liefern</span>
-            </div>
-            <h2 className="font-black text-[#0D0D0D] leading-[1.1] tracking-[-0.02em]" style={{ fontSize: "clamp(26px,3.2vw,44px)" }}>
-              Führendes Präzisionsunternehmen aus Pforzheim – seit über 40 Jahren.
+        {/* Top */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 mb-16 lg:mb-24 items-end">
+          <div style={{ opacity: v ? 1 : 0, transform: v ? "none" : "translateY(26px)", transition: "opacity .8s, transform .8s cubic-bezier(.16,1,.3,1)" }}>
+            <div className="eyebrow mb-6" style={{ color: "#C41230" }}>Was wir liefern</div>
+            <h2 className="display text-[#0A0A0A]" style={{ fontSize: "clamp(34px,5vw,68px)" }}>
+              Präzision bis<br />ins Detail.
             </h2>
           </div>
-
-          {/* Right */}
-          <div style={{ opacity: v ? 1 : 0, transform: v ? "none" : "translateY(24px)", transition: "opacity .7s .1s, transform .7s .1s cubic-bezier(.16,1,.3,1)" }}>
-            <p className="text-[#888885] text-[15px] leading-[1.8] mb-6">
+          <div style={{ opacity: v ? 1 : 0, transform: v ? "none" : "translateY(26px)", transition: "opacity .8s .12s, transform .8s .12s cubic-bezier(.16,1,.3,1)" }}>
+            <p className="text-[#0A0A0A]/60 text-[16px] leading-[1.85] max-w-[460px]">
               CAD/CAM-Entwicklung, Vorrichtungsbau und Sondermaschinen aus einem Haus –
               abgestimmt auf Ihre Anforderungen, entwickelt von Ingenieuren mit
-              jahrzehntelanger Erfahrung.
+              jahrzehntelanger Erfahrung. Qualität, die sich nicht erklärt, sondern zeigt.
             </p>
-            <div className="grid grid-cols-2 gap-x-6 gap-y-3">
-              {checks.map(c => (
-                <div key={c} className="flex items-center gap-2.5">
-                  <span className="w-5 h-5 rounded-full bg-[#D0021B] flex items-center justify-center shrink-0">
-                    <svg viewBox="0 0 12 12" fill="none" className="w-3 h-3">
-                      <path d="M2 6l2.5 2.5L10 3.5" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </span>
-                  <span className="text-[13px] text-[#444441] font-medium">{c}</span>
-                </div>
-              ))}
-            </div>
           </div>
         </div>
 
-        {/* ── 4 Pillars ── */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-px" style={{ background: "#EFEFED" }}>
+        {/* Pillars */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px" style={{ background: "rgba(10,10,10,0.10)" }}>
           {pillars.map((p, i) => (
             <div
               key={p.title}
-              className="bg-white py-10 px-8 group hover:bg-[#0D0D0D] transition-colors duration-300"
+              className="bg-white p-9 lg:p-10 group hover:bg-[#C41230] transition-colors duration-300"
               style={{
                 opacity: v ? 1 : 0,
-                transform: v ? "none" : "translateY(20px)",
+                transform: v ? "none" : "translateY(22px)",
                 transition: `opacity .6s ${.15 + i * .08}s, transform .6s ${.15 + i * .08}s cubic-bezier(.16,1,.3,1), background-color .3s`,
               }}
             >
-              {/* Icon */}
-              <div className="w-12 h-12 rounded-full bg-[#D0021B]/10 group-hover:bg-[#D0021B] flex items-center justify-center mb-6 transition-colors duration-300">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth={1.8}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="w-5 h-5 text-[#D0021B] group-hover:text-white transition-colors duration-300"
-                >
-                  <path d={p.icon} />
-                </svg>
-              </div>
-              <h3 className="font-black text-[#0D0D0D] group-hover:text-white text-[17px] mb-2 transition-colors duration-300">{p.title}</h3>
-              <p className="text-[#888885] group-hover:text-white/60 text-[13px] leading-[1.65] transition-colors duration-300">{p.desc}</p>
+              <svg
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6}
+                strokeLinecap="round" strokeLinejoin="round"
+                className="w-8 h-8 text-[#C41230] group-hover:text-white mb-8 transition-colors duration-300"
+              >
+                <path d={p.icon} />
+              </svg>
+              <h3 className="font-black text-[#0A0A0A] group-hover:text-white text-[19px] mb-3 uppercase tracking-tight transition-colors duration-300">{p.title}</h3>
+              <p className="text-[#0A0A0A]/55 group-hover:text-white/85 text-[13px] leading-[1.7] transition-colors duration-300">{p.desc}</p>
             </div>
           ))}
         </div>

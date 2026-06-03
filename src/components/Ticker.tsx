@@ -2,24 +2,27 @@ const items = [
   "CAD/CAM",
   "Vorrichtungsbau",
   "Sondermaschinen",
-  "Präzision",
+  "5-Achs-Bearbeitung",
+  "CNC-Technologie",
+  "± Engste Toleranzen",
   "Made in Germany",
   "Pforzheim",
   "Seit 1980",
-  "CNC-Technologie",
-  "5-Achs-Bearbeitung",
-  "Qualität",
+  "Familiengeführt",
 ];
 
 export default function Ticker() {
   const repeated = [...items, ...items];
   return (
-    <div className="bg-[#D0021B] py-3.5 overflow-hidden">
+    <div className="relative border-y border-white/[0.07] bg-[#0A0A0A] py-6 overflow-hidden">
       <div className="flex animate-ticker whitespace-nowrap" style={{ width: "max-content" }}>
         {repeated.map((item, i) => (
-          <span key={i} className="inline-flex items-center gap-4 px-6 text-[11px] font-black uppercase tracking-[0.28em] text-white/90">
+          <span
+            key={i}
+            className="inline-flex items-center gap-8 px-8 text-[20px] lg:text-[26px] font-black uppercase tracking-[-0.01em] text-white/25"
+          >
             {item}
-            <span className="w-1 h-1 bg-white/40 rounded-full shrink-0" />
+            <span className="w-1.5 h-1.5 bg-[#C41230] rounded-full shrink-0" />
           </span>
         ))}
       </div>

@@ -1,23 +1,25 @@
 @import "tailwindcss";
 
 :root {
-  --red:       #D0021B;
-  --red-dark:  #a80016;
-  --black:     #0D0D0D;
+  --red:       #C41230;
+  --red-dark:  #A50F28;
+  --bg:        #0A0A0A;
+  --bg-soft:   #111111;
+  --bg-card:   #141414;
+  --line:      rgba(255,255,255,0.08);
   --white:     #FFFFFF;
-  --gray-50:   #F7F7F5;
-  --gray-100:  #EFEFED;
-  --gray-300:  #CCCCCA;
-  --gray-500:  #888885;
-  --gray-700:  #444441;
-  --font-sans: var(--font-geist-sans);
+  --muted:     #8A8A8A;
+  --muted-dim: #555555;
+  --font-sans: var(--font-inter);
 }
 
 @theme inline {
-  --color-red:   var(--red);
-  --color-black: var(--black);
-  --color-white: var(--white);
-  --font-sans:   var(--font-geist-sans);
+  --color-red:     var(--red);
+  --color-bg:      var(--bg);
+  --color-bgsoft:  var(--bg-soft);
+  --color-white:   var(--white);
+  --color-muted:   var(--muted);
+  --font-sans:     var(--font-inter);
 }
 
 html {
@@ -27,21 +29,106 @@ html {
 }
 
 body {
-  background: #fff;
-  color: var(--black);
-  font-family: var(--font-geist-sans), 'Helvetica Neue', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--white);
+  font-family: var(--font-inter), 'Helvetica Neue', Arial, sans-serif;
   overflow-x: hidden;
   margin: 0;
 }
 
 ::selection { background: var(--red); color: #fff; }
 
-::-webkit-scrollbar       { width: 3px; }
-::-webkit-scrollbar-track { background: #f1f1f1; }
-::-webkit-scrollbar-thumb { background: var(--red); }
+::-webkit-scrollbar       { width: 8px; }
+::-webkit-scrollbar-track { background: #0a0a0a; }
+::-webkit-scrollbar-thumb { background: #2a2a2a; }
+::-webkit-scrollbar-thumb:hover { background: var(--red); }
 
+/* Display headline base — Castro look */
+.display {
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  line-height: 0.92;
+}
+
+/* Eyebrow label with red dash */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.eyebrow::before {
+  content: "";
+  width: 32px;
+  height: 2px;
+  background: var(--red);
+  flex-shrink: 0;
+}
+.eyebrow.center { justify-content: center; }
+
+/* Pill button */
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 100px;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 16px 30px;
+  transition: background-color .25s, color .25s, border-color .25s, transform .25s;
+}
+.btn-red   { background: var(--red); color: #fff; }
+.btn-red:hover   { background: var(--red-dark); }
+.btn-ghost { border: 1px solid rgba(255,255,255,0.25); color: #fff; }
+.btn-ghost:hover { border-color: #fff; background: rgba(255,255,255,0.05); }
+.btn-ghost-dark { border: 1px solid rgba(10,10,10,0.22); color: #0A0A0A; }
+.btn-ghost-dark:hover { border-color: #0A0A0A; background: rgba(10,10,10,0.04); }
+
+/* Marquee ticker */
 @keyframes ticker {
   from { transform: translateX(0); }
   to   { transform: translateX(-50%); }
 }
-.animate-ticker { animation: ticker 28s linear infinite; }
+.animate-ticker { animation: ticker 40s linear infinite; }
+.animate-ticker-fast { animation: ticker 28s linear infinite; }
+
+/* Reveal helper */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1);
+}
+.reveal.in { opacity: 1; transform: none; }
+
+/* Ghost / outline display text */
+.ghost {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255,255,255,0.12);
+}
+
+/* Footer wordmark — Castro-style faded watermark (gradient fill + mask fade) */
+.footer-wordmark {
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  background-image: linear-gradient(
+    rgba(255,255,255,0.07) 0%,
+    rgba(255,255,255,0.03) 55%,
+    rgba(255,255,255,0) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-mask-image: linear-gradient(#000 15%, rgba(0,0,0,0) 82%);
+  mask-image: linear-gradient(#000 15%, rgba(0,0,0,0) 82%);
+}

@@ -9,117 +9,111 @@ function useInView(ref: React.RefObject<HTMLElement | null>) {
     const el = ref.current; if (!el) return;
     const obs = new IntersectionObserver(
       ([e]) => { if (e.isIntersecting) { setV(true); obs.disconnect(); } },
-      { threshold: 0.07 }
+      { threshold: 0.12 }
     );
     obs.observe(el); return () => obs.disconnect();
   }, [ref]);
   return v;
 }
 
+function useCounter(target: number, duration = 1600, active = false) {
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    if (!active) return;
+    let t0: number | null = null;
+    const tick = (ts: number) => {
+      if (!t0) t0 = ts;
+      const p = Math.min((ts - t0) / duration, 1);
+      setN(Math.round((1 - Math.pow(1 - p, 3)) * target));
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }, [target, duration, active]);
+  return n;
+}
+
 const checks = [
   "Über 40 Jahre Erfahrung in der Präzisionstechnik",
   "Familiengeführt – persönliche Verantwortung",
   "100 % Fertigung in Deutschland, Standort Pforzheim",
-  "Kunden aus Automotive, Medizintechnik, Maschinenbau",
-  "Kürzeste Reaktionszeiten – direkte Ansprechpartner",
-  "Modernste CAD/CAM-Software und CNC-Technologie",
+  "Kunden aus Automotive, Medizintechnik & Maschinenbau",
 ];
 
 export default function UeberUns() {
   const ref = useRef<HTMLElement>(null);
   const v   = useInView(ref as React.RefObject<HTMLElement>);
 
-  return (
-    <section id="ueber-uns" ref={ref} className="bg-white py-20 lg:py-28">
-      <div className="max-w-[1320px] mx-auto px-6 lg:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+  const c0 = useCounter(40, 1600, v);
+  const c1 = useCounter(80, 1700, v);
+  const c2 = useCounter(100, 1800, v);
 
-          {/* Left photo */}
-          <div
-            className="relative"
-            style={{
-              opacity: v ? 1 : 0,
-              transform: v ? "none" : "translateX(-24px)",
-              transition: "opacity .8s, transform .8s cubic-bezier(.16,1,.3,1)",
-            }}
-          >
-            <div className="overflow-hidden" style={{ aspectRatio: "4/5" }}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=900&q=80&auto=format&fit=crop"
-                alt="Präzisionsfertigung bei Kurt Fritz"
-                className="w-full h-full object-cover"
-              />
-            </div>
-            {/* Red badge */}
-            <div
-              className="absolute bottom-8 right-0 translate-x-4 bg-[#D0021B] text-white p-6 shadow-2xl"
-              style={{ minWidth: 120 }}
-            >
-              <div className="text-[40px] font-black leading-none">40<span className="text-[28px]">+</span></div>
-              <div className="text-[10px] font-bold uppercase tracking-[0.2em] mt-1 opacity-80 leading-tight">
-                Jahre<br />Erfahrung
-              </div>
-            </div>
+  return (
+    <section id="ueber-uns" ref={ref} className="relative bg-[#0A0A0A] py-24 lg:py-32 overflow-hidden">
+
+      {/* Ghost word */}
+      <div className="pointer-events-none absolute -top-4 lg:-top-10 right-0 select-none">
+        <span className="ghost display block leading-none" style={{ fontSize: "clamp(80px,18vw,300px)" }}>
+          1980
+        </span>
+      </div>
+
+      <div className="relative z-10 max-w-[1320px] mx-auto px-6 lg:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-start">
+
+          {/* Left */}
+          <div style={{ opacity: v ? 1 : 0, transform: v ? "none" : "translateY(26px)", transition: "opacity .8s, transform .8s cubic-bezier(.16,1,.3,1)" }}>
+            <div className="eyebrow mb-6" style={{ color: "#C41230" }}>Über das Unternehmen</div>
+            <h2 className="display text-white mb-8" style={{ fontSize: "clamp(34px,4.6vw,64px)" }}>
+              Über 40 Jahre<br />Präzision:<br /><span className="text-[#C41230]">aus gutem Haus.</span>
+            </h2>
+            <p className="text-white/55 text-[16px] leading-[1.85] max-w-[480px]">
+              Die Kurt Fritz GmbH & Co. KG ist seit 1980 Ihr verlässlicher Partner für
+              anspruchsvolle Fertigungsaufgaben. Unser familiengeführtes Unternehmen verbindet
+              Jahrzehnte handwerklicher Erfahrung mit modernster Technologie – für Lösungen,
+              die präzise, wirtschaftlich und dauerhaft sind.
+            </p>
           </div>
 
-          {/* Right content */}
+          {/* Right */}
           <div
-            style={{
-              opacity: v ? 1 : 0,
-              transform: v ? "none" : "translateX(24px)",
-              transition: "opacity .8s .14s, transform .8s .14s cubic-bezier(.16,1,.3,1)",
-            }}
+            className="lg:pt-4"
+            style={{ opacity: v ? 1 : 0, transform: v ? "none" : "translateY(26px)", transition: "opacity .8s .14s, transform .8s .14s cubic-bezier(.16,1,.3,1)" }}
           >
-            <div className="flex items-center gap-2 mb-4">
-              <span className="w-2 h-2 bg-[#D0021B] shrink-0" />
-              <span className="text-[11px] font-bold tracking-[0.35em] uppercase text-[#D0021B]">Über uns</span>
-            </div>
-
-            <h2 className="font-black text-[#0D0D0D] leading-[1.15] tracking-[-0.02em] mb-5" style={{ fontSize: "clamp(26px,3vw,40px)" }}>
-              Führendes Unternehmen für Präzisionstechnik im Herzen Baden-Württembergs.
-            </h2>
-
-            <p className="text-[#888885] text-[15px] leading-[1.8] mb-4">
-              Die Kurt Fritz GmbH & Co. KG ist seit 1980 Ihr verlässlicher Partner für anspruchsvolle
-              Fertigungsaufgaben. Wir stehen für Qualität, die sich nicht erklärt – sie zeigt sich.
-              In jedem Bauteil, das unser Haus verlässt.
-            </p>
-            <p className="text-[#888885] text-[15px] leading-[1.8] mb-8">
-              Unser familiengeführtes Unternehmen verbindet Jahrzehnte handwerklicher Erfahrung mit
-              modernster Technologie – für Lösungen, die präzise, wirtschaftlich und dauerhaft sind.
-            </p>
-
-            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
+            <ul className="space-y-4 mb-12">
               {checks.map(c => (
-                <li key={c} className="flex items-start gap-3">
-                  <span className="w-5 h-5 rounded-full bg-[#D0021B] flex items-center justify-center shrink-0 mt-0.5">
+                <li key={c} className="flex items-start gap-4 border-b border-white/[0.07] pb-4">
+                  <span className="w-5 h-5 rounded-full bg-[#C41230] flex items-center justify-center shrink-0 mt-0.5">
                     <svg viewBox="0 0 12 12" fill="none" className="w-3 h-3">
                       <path d="M2 6l2.5 2.5L10 3.5" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
                   </span>
-                  <span className="text-[13px] text-[#444441] font-medium leading-snug">{c}</span>
+                  <span className="text-[14px] text-white/75 font-medium leading-snug">{c}</span>
                 </li>
               ))}
             </ul>
 
-            <div className="flex flex-wrap gap-4">
-              <button
-                onClick={() => document.querySelector("#kontakt")?.scrollIntoView({ behavior: "smooth" })}
-                className="inline-flex items-center gap-3 bg-[#0D0D0D] hover:bg-[#D0021B] text-white font-bold text-[12px] uppercase tracking-[0.15em] px-7 py-3.5 transition-colors duration-300"
-              >
-                Anfrage stellen
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                </svg>
-              </button>
-              <Link
-                href="/ueber-uns"
-                className="inline-flex items-center gap-3 border border-[#0D0D0D] hover:border-[#D0021B] hover:text-[#D0021B] text-[#0D0D0D] font-bold text-[12px] uppercase tracking-[0.15em] px-7 py-3.5 transition-colors duration-300"
-              >
-                Mehr über uns
-              </Link>
+            {/* Stats */}
+            <div className="grid grid-cols-3 gap-6 mb-10">
+              {[
+                { n: c0, s: "+",  l: "Jahre Erfahrung" },
+                { n: c1, s: "+",  l: "Sondermaschinen" },
+                { n: c2, s: "%",  l: "Made in Germany" },
+              ].map(st => (
+                <div key={st.l}>
+                  <div className="display text-white leading-none mb-2 tabular-nums" style={{ fontSize: "clamp(34px,4vw,52px)" }}>
+                    {st.n}<span className="text-[#C41230]">{st.s}</span>
+                  </div>
+                  <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-white/40">{st.l}</div>
+                </div>
+              ))}
             </div>
+
+            <Link href="/ueber-uns" className="btn-pill btn-red">
+              Mehr über uns
+              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </Link>
           </div>
         </div>
       </div>
