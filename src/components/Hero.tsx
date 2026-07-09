@@ -70,8 +70,8 @@ export default function Hero() {
           <div className="relative overflow-hidden rounded-[28px] shadow-[0_30px_80px_-30px_rgba(10,10,10,0.35)]" style={{ aspectRatio: "4/3.05" }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={asset("/images/team-werkstatt.jpg")}
-              alt="Das Team der Kurt Fritz GmbH in der Fertigung in Pforzheim"
+              src={asset("/images/sondermaschinen.jpg")}
+              alt="Präzisions-Sondermaschine der Kurt Fritz GmbH – Montage- und Prüfanlage"
               className="w-full h-full object-cover"
             />
             <div className="absolute inset-0 ring-1 ring-inset ring-black/5 rounded-[28px]" />
