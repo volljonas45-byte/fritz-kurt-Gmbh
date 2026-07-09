@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { asset } from "@/lib/asset";
 
 export default function Hero() {
   const [ready, setReady] = useState(false);
@@ -69,7 +70,7 @@ export default function Hero() {
           <div className="relative overflow-hidden rounded-[28px] shadow-[0_30px_80px_-30px_rgba(10,10,10,0.35)]" style={{ aspectRatio: "4/3.05" }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/team-werkstatt.jpg"
+              src={asset("/images/team-werkstatt.jpg")}
               alt="Das Team der Kurt Fritz GmbH in der Fertigung in Pforzheim"
               className="w-full h-full object-cover"
             />

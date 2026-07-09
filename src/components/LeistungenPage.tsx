@@ -3,6 +3,7 @@
 import { useRef, useEffect, useState } from "react";
 import Link from "next/link";
 import PageHero from "./shared/PageHero";
+import { asset } from "@/lib/asset";
 
 function useInView(ref: React.RefObject<HTMLElement | null>) {
   const [v, setV] = useState(false);
@@ -80,7 +81,7 @@ function ServiceBlock({ s, i }: { s: typeof services[0]; i: number }) {
             }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={s.img} alt={s.title} className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
+            <img src={asset(s.img)} alt={s.title} className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
           </div>
 
           {/* Content */}

@@ -3,6 +3,7 @@
 import { useRef, useEffect, useState } from "react";
 import Link from "next/link";
 import PageHero from "./shared/PageHero";
+import { asset } from "@/lib/asset";
 
 function useInView(ref: React.RefObject<HTMLElement | null>) {
   const [v, setV] = useState(false);
@@ -71,7 +72,7 @@ function TeamSection() {
             <div className="relative overflow-hidden rounded-2xl" style={{ aspectRatio: "4/5" }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/images/team-werkstatt.jpg"
+                src={asset("/images/team-werkstatt.jpg")}
                 alt="Das Team der Kurt Fritz GmbH in der Fertigung"
                 className="w-full h-full object-cover"
               />

@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { asset } from "@/lib/asset";
 
 const links = [
   { label: "Leistungen", href: "/leistungen" },
@@ -39,7 +40,7 @@ export default function Navbar() {
           <Link href="/" className="flex items-center group" aria-label="Kurt Fritz GmbH & Co. KG – Startseite">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/logo-mark.png"
+              src={asset("/images/logo-mark.png")}
               alt="Kurt Fritz GmbH & Co. KG – Präzision"
               className="h-[52px] w-auto transition-transform duration-200 group-hover:scale-[1.03]"
             />

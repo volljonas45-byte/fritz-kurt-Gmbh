@@ -2,6 +2,7 @@
 
 import { useRef, useEffect, useState } from "react";
 import Link from "next/link";
+import { asset } from "@/lib/asset";
 
 function useInView(ref: React.RefObject<HTMLElement | null>) {
   const [v, setV] = useState(false);
@@ -95,7 +96,7 @@ export default function Leistungen() {
               <div className="relative h-52 overflow-hidden">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={s.img}
+                  src={asset(s.img)}
                   alt={s.title}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
