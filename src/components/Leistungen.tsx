@@ -19,7 +19,7 @@ const services = [
     title: "CAD/CAM",
     sub:   "Digitale Fertigung",
     desc:  "Von der Konstruktion bis zum fertigen CNC-Programm – wir übersetzen Ihre Anforderungen in präzise Fertigungsstrategien, die Toleranzen einhalten, die andere nicht für möglich halten.",
-    img:   "https://images.unsplash.com/photo-1769149068959-b11392164add?w=900&q=75&auto=format&fit=crop",
+    img:   "/images/cadcam.webp",
     icon:  "M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z",
     href:  "/leistungen",
   },
@@ -28,7 +28,7 @@ const services = [
     title: "Vorrichtungen",
     sub:   "Spann- & Prüfmittel",
     desc:  "Individuelle Spann-, Bohr- und Prüfvorrichtungen, exakt auf Ihre Fertigungsanforderungen abgestimmt – für reproduzierbar hohe Qualität in Serie und Einzelteil.",
-    img:   "https://images.unsplash.com/photo-1562045289-8e02d9a3a61f?w=900&q=75&auto=format&fit=crop",
+    img:   "/images/vorrichtungen.jpg",
     icon:  "M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085",
     href:  "/leistungen",
   },
@@ -37,7 +37,7 @@ const services = [
     title: "Sondermaschinen",
     sub:   "Maßgeschneiderte Anlagen",
     desc:  "Wenn Standard-Lösungen nicht reichen, entwickeln wir Ihre Sondermaschine – von der ersten Skizze bis zur Inbetriebnahme. Komplex, zuverlässig, auf den Punkt.",
-    img:   "https://images.unsplash.com/photo-1711199694531-e982a79ea381?w=900&q=75&auto=format&fit=crop",
+    img:   "/images/sondermaschinen.jpg",
     icon:  "M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z",
     href:  "/leistungen",
   },
@@ -97,7 +97,7 @@ export default function Leistungen() {
                 <img
                   src={s.img}
                   alt={s.title}
-                  className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                 <span className="absolute top-4 left-5 text-[12px] font-black text-white bg-[#C41230] rounded-full px-3 py-1">{s.index}</span>

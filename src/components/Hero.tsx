@@ -18,71 +18,73 @@ export default function Hero() {
   });
 
   return (
-    <section id="hero" className="relative overflow-hidden" style={{ background: "#0A0A0A", minHeight: "100svh" }}>
-      {/* Background photo */}
-      <div className="absolute inset-0 overflow-hidden">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="https://images.unsplash.com/photo-1711199694531-e982a79ea381?q=80&w=1600&auto=format&fit=crop"
-          alt=""
-          aria-hidden
-          className="w-full h-full object-cover"
-          style={{ opacity: 0.5 }}
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(100deg, rgba(10,10,10,0.96) 0%, rgba(10,10,10,0.78) 45%, rgba(10,10,10,0.45) 100%)",
-          }}
-        />
-        <div className="absolute bottom-0 left-0 right-0 h-[45%] bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/70 to-transparent" />
-        <div className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-[#0A0A0A]/70 to-transparent" />
-      </div>
-
-      {/* subtle red glow */}
+    <section id="hero" className="relative overflow-hidden bg-[#F5F5F3]" style={{ minHeight: "100svh" }}>
+      {/* soft red glow, top-right */}
       <div
-        className="pointer-events-none absolute -right-[10%] top-[10%] w-[60vw] h-[60vw] rounded-full"
-        style={{ background: "radial-gradient(circle, rgba(196,18,48,0.16) 0%, transparent 60%)" }}
+        className="pointer-events-none absolute -right-[8%] -top-[12%] w-[55vw] h-[55vw] rounded-full"
+        style={{ background: "radial-gradient(circle, rgba(196,18,48,0.10) 0%, transparent 62%)" }}
       />
 
-      <div className="relative z-10 max-w-[1320px] mx-auto px-6 lg:px-10 min-h-[100svh] flex flex-col justify-center pt-32 pb-16">
+      <div className="relative z-10 max-w-[1320px] mx-auto px-6 lg:px-10 min-h-[100svh] grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-12 lg:gap-16 items-center pt-32 lg:pt-28 pb-16">
 
-        {/* Eyebrow */}
-        <div className="eyebrow mb-8" style={r(0.15)}>
-          Pforzheim · Made in Germany · Seit 1980
-        </div>
+        {/* Left: copy */}
+        <div>
+          <div className="eyebrow mb-8" style={r(0.15)}>
+            Pforzheim · Made in Germany · Seit 1980
+          </div>
 
-        {/* Headline */}
-        <h1
-          className="display text-white"
-          style={{ fontSize: "clamp(54px, 11vw, 150px)", ...r(0.25) }}
-        >
-          Präzision<br />
-          aus gutem<br />
-          <span className="text-[#C41230]">Haus.</span>
-        </h1>
+          <h1
+            className="display text-[#0A0A0A]"
+            style={{ fontSize: "clamp(50px, 8.5vw, 118px)", ...r(0.25) }}
+          >
+            Präzision<br />
+            aus gutem<br />
+            <span className="text-[#C41230]">Haus.</span>
+          </h1>
 
-        {/* CTA */}
-        <div className="mt-10" style={r(0.45)}>
-          <Link href="/kontakt" className="btn-pill btn-red">
-            Projekt anfragen
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-            </svg>
-          </Link>
-        </div>
-
-        {/* Supporting text, lower-right */}
-        <div className="mt-16 lg:mt-24 lg:ml-auto lg:max-w-[420px]" style={r(0.6)}>
-          <p className="text-[20px] lg:text-[24px] font-bold text-white leading-[1.3] mb-4 tracking-[-0.01em]">
-            Maßgeschneiderte Fertigung,<br />kompromisslose Qualität.
-          </p>
-          <p className="text-[14px] text-white/50 leading-[1.8]">
+          <p
+            className="mt-8 text-[16px] lg:text-[18px] text-[#0A0A0A]/60 leading-[1.8] max-w-[440px]"
+            style={r(0.42)}
+          >
             Die Kurt Fritz GmbH entwickelt und fertigt CAD/CAM-Lösungen,
             individuelle Vorrichtungen und komplexe Sondermaschinen.
             Über 40 Jahre Ingenieurskunst — gefertigt in Pforzheim.
           </p>
+
+          <div className="mt-10 flex flex-wrap items-center gap-4" style={r(0.55)}>
+            <Link href="/kontakt" className="btn-pill btn-red">
+              Projekt anfragen
+              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </Link>
+            <Link href="/leistungen" className="btn-pill btn-ghost-dark">
+              Leistungen
+            </Link>
+          </div>
+        </div>
+
+        {/* Right: real workshop photo */}
+        <div className="relative" style={r(0.35)}>
+          <div className="relative overflow-hidden rounded-[28px] shadow-[0_30px_80px_-30px_rgba(10,10,10,0.35)]" style={{ aspectRatio: "4/3.05" }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/team-werkstatt.jpg"
+              alt="Das Team der Kurt Fritz GmbH in der Fertigung in Pforzheim"
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 ring-1 ring-inset ring-black/5 rounded-[28px]" />
+          </div>
+
+          {/* Floating stat badge */}
+          <div className="absolute -bottom-5 -left-3 lg:-left-6 bg-[#C41230] text-white rounded-2xl px-6 py-5 shadow-[0_20px_40px_-15px_rgba(196,18,48,0.6)]">
+            <div className="display leading-none" style={{ fontSize: "40px" }}>
+              40<span style={{ fontSize: "26px" }}>+</span>
+            </div>
+            <div className="text-[10px] font-bold uppercase tracking-[0.2em] mt-1 opacity-90 leading-tight">
+              Jahre<br />Präzision
+            </div>
+          </div>
         </div>
       </div>
     </section>

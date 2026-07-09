@@ -21,7 +21,7 @@ export default function Kontakt() {
   const v   = useInView(ref as React.RefObject<HTMLElement>);
 
   return (
-    <section id="kontakt" ref={ref} className="bg-[#0A0A0A] py-28 lg:py-40">
+    <section id="kontakt" ref={ref} className="bg-white py-28 lg:py-40">
       <div className="max-w-[1320px] mx-auto px-6 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20 items-center">
 
@@ -33,12 +33,12 @@ export default function Kontakt() {
             <div className="eyebrow mb-7 lg:!inline-flex" style={{ color: "#C41230" }}>Kontakt</div>
             <a
               href="mailto:info@fritztech.de"
-              className="block font-black text-white hover:text-[#C41230] transition-colors duration-200 tracking-[-0.03em] break-words leading-none mb-5"
+              className="block font-black text-[#0A0A0A] hover:text-[#C41230] transition-colors duration-200 tracking-[-0.03em] break-words leading-none mb-5"
               style={{ fontSize: "clamp(28px,4.4vw,58px)" }}
             >
               info@fritztech.de
             </a>
-            <a href="tel:072318399" className="text-white/45 hover:text-white text-[18px] font-semibold transition-colors">
+            <a href="tel:072318399" className="text-[#0A0A0A]/50 hover:text-[#0A0A0A] text-[18px] font-semibold transition-colors">
               07231-8399
             </a>
           </div>
@@ -48,7 +48,7 @@ export default function Kontakt() {
             className="lg:text-right"
             style={{ opacity: v ? 1 : 0, transform: v ? "none" : "translateY(26px)", transition: "opacity .8s .14s, transform .8s .14s cubic-bezier(.16,1,.3,1)" }}
           >
-            <p className="text-white/55 text-[16px] leading-[1.85] mb-9 lg:ml-auto lg:max-w-[420px]">
+            <p className="text-[#0A0A0A]/60 text-[16px] leading-[1.85] mb-9 lg:ml-auto lg:max-w-[420px]">
               Schildern Sie uns Ihr Projekt und erfahren Sie, wie wir Ihre nächste
               Fertigungsaufgabe realisieren – persönlich, schnell und verbindlich.
               Wir antworten innerhalb von 24 Stunden.

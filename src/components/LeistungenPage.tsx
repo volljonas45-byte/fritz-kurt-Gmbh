@@ -19,7 +19,7 @@ const services = [
     index: "01",
     title: "CAD/CAM",
     sub: "Digitale Fertigung",
-    img: "https://images.unsplash.com/photo-1769149068959-b11392164add?w=1000&q=80&auto=format&fit=crop",
+    img: "/images/cadcam.webp",
     intro: "Von der ersten Konstruktionsidee bis zum fertigen CNC-Programm – wir übersetzen Ihre technischen Anforderungen in präzise Fertigungsstrategien. Mit modernster CAD/CAM-Software und CNC-Technologie erreichen wir Toleranzen, die andere für unmöglich halten.",
     details: [
       { label: "3D-Konstruktion", body: "Vollständige Bauteilentwicklung mit Solidworks und Mastercam – von der Skizze bis zum freigegebenen Modell." },
@@ -33,7 +33,7 @@ const services = [
     index: "02",
     title: "Vorrichtungen",
     sub: "Spann- & Prüfmittel",
-    img: "https://images.unsplash.com/photo-1562045289-8e02d9a3a61f?w=1000&q=80&auto=format&fit=crop",
+    img: "/images/vorrichtungen.jpg",
     intro: "Individuelle Spann-, Bohr- und Prüfvorrichtungen, exakt auf Ihre Fertigungsanforderungen abgestimmt. Für reproduzierbar hohe Qualität – ob Einzelteil oder Großserie.",
     details: [
       { label: "Spannvorrichtungen", body: "3- bis 5-Achs-Spanner, nullpunktgespannt oder palettiert – für maximale Wiederholgenauigkeit in der CNC-Fertigung." },
@@ -47,7 +47,7 @@ const services = [
     index: "03",
     title: "Sondermaschinen",
     sub: "Maßgeschneiderte Anlagen",
-    img: "https://images.unsplash.com/photo-1711199694531-e982a79ea381?w=1000&q=80&auto=format&fit=crop",
+    img: "/images/sondermaschinen.jpg",
     intro: "Wenn Standard-Lösungen an ihre Grenzen stoßen, entwickeln wir Ihre Sondermaschine – von der Konzeptskizze bis zur CE-konformen Inbetriebnahme. Komplex, zuverlässig, auf den Punkt.",
     details: [
       { label: "Konzept & Engineering", body: "Technische Machbarkeitsstudie, Risikoanalyse und Lastenheft – bevor eine einzige Schraube gedreht wird." },
@@ -80,7 +80,7 @@ function ServiceBlock({ s, i }: { s: typeof services[0]; i: number }) {
             }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={s.img} alt={s.title} className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700" />
+            <img src={s.img} alt={s.title} className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
           </div>
 
           {/* Content */}

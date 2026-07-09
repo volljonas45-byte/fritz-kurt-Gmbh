@@ -48,7 +48,7 @@ export default function UeberUns() {
   const c2 = useCounter(100, 1800, v);
 
   return (
-    <section id="ueber-uns" ref={ref} className="relative bg-[#0A0A0A] py-24 lg:py-32 overflow-hidden">
+    <section id="ueber-uns" ref={ref} className="relative bg-[#F5F5F3] py-24 lg:py-32 overflow-hidden">
 
       {/* Ghost word */}
       <div className="pointer-events-none absolute -top-4 lg:-top-10 right-0 select-none">
@@ -63,10 +63,10 @@ export default function UeberUns() {
           {/* Left */}
           <div style={{ opacity: v ? 1 : 0, transform: v ? "none" : "translateY(26px)", transition: "opacity .8s, transform .8s cubic-bezier(.16,1,.3,1)" }}>
             <div className="eyebrow mb-6" style={{ color: "#C41230" }}>Über das Unternehmen</div>
-            <h2 className="display text-white mb-8" style={{ fontSize: "clamp(34px,4.6vw,64px)" }}>
+            <h2 className="display text-[#0A0A0A] mb-8" style={{ fontSize: "clamp(34px,4.6vw,64px)" }}>
               Über 40 Jahre<br />Präzision:<br /><span className="text-[#C41230]">aus gutem Haus.</span>
             </h2>
-            <p className="text-white/55 text-[16px] leading-[1.85] max-w-[480px]">
+            <p className="text-[#0A0A0A]/60 text-[16px] leading-[1.85] max-w-[480px]">
               Die Kurt Fritz GmbH & Co. KG ist seit 1980 Ihr verlässlicher Partner für
               anspruchsvolle Fertigungsaufgaben. Unser familiengeführtes Unternehmen verbindet
               Jahrzehnte handwerklicher Erfahrung mit modernster Technologie – für Lösungen,
@@ -81,13 +81,13 @@ export default function UeberUns() {
           >
             <ul className="space-y-4 mb-12">
               {checks.map(c => (
-                <li key={c} className="flex items-start gap-4 border-b border-white/[0.07] pb-4">
+                <li key={c} className="flex items-start gap-4 border-b border-[#0A0A0A]/[0.10] pb-4">
                   <span className="w-5 h-5 rounded-full bg-[#C41230] flex items-center justify-center shrink-0 mt-0.5">
                     <svg viewBox="0 0 12 12" fill="none" className="w-3 h-3">
                       <path d="M2 6l2.5 2.5L10 3.5" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
                   </span>
-                  <span className="text-[14px] text-white/75 font-medium leading-snug">{c}</span>
+                  <span className="text-[14px] text-[#0A0A0A]/75 font-medium leading-snug">{c}</span>
                 </li>
               ))}
             </ul>
@@ -100,10 +100,10 @@ export default function UeberUns() {
                 { n: c2, s: "%",  l: "Made in Germany" },
               ].map(st => (
                 <div key={st.l}>
-                  <div className="display text-white leading-none mb-2 tabular-nums" style={{ fontSize: "clamp(34px,4vw,52px)" }}>
+                  <div className="display text-[#0A0A0A] leading-none mb-2 tabular-nums" style={{ fontSize: "clamp(34px,4vw,52px)" }}>
                     {st.n}<span className="text-[#C41230]">{st.s}</span>
                   </div>
-                  <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-white/40">{st.l}</div>
+                  <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#0A0A0A]/45">{st.l}</div>
                 </div>
               ))}
             </div>

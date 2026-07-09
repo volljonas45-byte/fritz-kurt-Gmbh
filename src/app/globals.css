@@ -29,8 +29,8 @@ html {
 }
 
 body {
-  background: var(--bg);
-  color: var(--white);
+  background: #FFFFFF;
+  color: var(--bg);
   font-family: var(--font-inter), 'Helvetica Neue', Arial, sans-serif;
   overflow-x: hidden;
   margin: 0;
@@ -39,8 +39,8 @@ body {
 ::selection { background: var(--red); color: #fff; }
 
 ::-webkit-scrollbar       { width: 8px; }
-::-webkit-scrollbar-track { background: #0a0a0a; }
-::-webkit-scrollbar-thumb { background: #2a2a2a; }
+::-webkit-scrollbar-track { background: #ECECEA; }
+::-webkit-scrollbar-thumb { background: #C9C9C6; }
 ::-webkit-scrollbar-thumb:hover { background: var(--red); }
 
 /* Display headline base — Castro look */
@@ -110,7 +110,7 @@ body {
 /* Ghost / outline display text */
 .ghost {
   color: transparent;
-  -webkit-text-stroke: 1px rgba(255,255,255,0.12);
+  -webkit-text-stroke: 1px rgba(10,10,10,0.10);
 }
 
 /* Footer wordmark — Castro-style faded watermark (gradient fill + mask fade) */

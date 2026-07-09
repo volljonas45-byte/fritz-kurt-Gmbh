@@ -40,18 +40,18 @@ function StatsStrip() {
   const ref = useRef<HTMLElement>(null);
   const v = useInView(ref as React.RefObject<HTMLElement>);
   return (
-    <section ref={ref} className="bg-[#0A0A0A] py-16 border-t border-white/[0.07]">
+    <section ref={ref} className="bg-white py-16">
       <div className="max-w-[1320px] mx-auto px-6 lg:px-10">
         <div
           className="grid grid-cols-2 lg:grid-cols-4 gap-px"
-          style={{ background: "rgba(255,255,255,0.08)", opacity: v ? 1 : 0, transition: "opacity .7s" }}
+          style={{ background: "rgba(10,10,10,0.10)", opacity: v ? 1 : 0, transition: "opacity .7s" }}
         >
           {stats.map(s => (
-            <div key={s.l} className="bg-[#0A0A0A] py-10 px-8 text-center">
-              <div className="display text-white leading-none mb-2" style={{ fontSize: "clamp(36px,4vw,58px)" }}>
+            <div key={s.l} className="bg-white py-10 px-8 text-center">
+              <div className="display text-[#0A0A0A] leading-none mb-2" style={{ fontSize: "clamp(36px,4vw,58px)" }}>
                 {s.v.replace(/[+%h]/g, "")}<span className="text-[#C41230]">{s.v.replace(/[0-9]/g, "")}</span>
               </div>
-              <div className="text-[11px] font-bold uppercase tracking-[0.22em] text-white/40">{s.l}</div>
+              <div className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#0A0A0A]/45">{s.l}</div>
             </div>
           ))}
         </div>
@@ -71,9 +71,9 @@ function TeamSection() {
             <div className="relative overflow-hidden rounded-2xl" style={{ aspectRatio: "4/5" }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=900&q=80&auto=format&fit=crop"
-                alt="Fertigung Kurt Fritz"
-                className="w-full h-full object-cover grayscale"
+                src="/images/team-werkstatt.jpg"
+                alt="Das Team der Kurt Fritz GmbH in der Fertigung"
+                className="w-full h-full object-cover"
               />
               <div className="absolute bottom-8 right-0 translate-x-4 bg-[#C41230] text-white p-6 rounded-2xl shadow-2xl" style={{ minWidth: 120 }}>
                 <div className="display leading-none" style={{ fontSize: "44px" }}>40<span style={{ fontSize: "28px" }}>+</span></div>
@@ -109,20 +109,20 @@ function Timeline() {
   const ref = useRef<HTMLElement>(null);
   const v = useInView(ref as React.RefObject<HTMLElement>);
   return (
-    <section ref={ref} className="bg-[#0A0A0A] py-20 lg:py-28">
+    <section ref={ref} className="bg-[#F5F5F3] py-20 lg:py-28">
       <div className="max-w-[1320px] mx-auto px-6 lg:px-10">
         <div
           className="mb-14"
           style={{ opacity: v ? 1 : 0, transform: v ? "none" : "translateY(20px)", transition: "opacity .7s, transform .7s cubic-bezier(.16,1,.3,1)" }}
         >
           <div className="eyebrow mb-6" style={{ color: "#C41230" }}>Geschichte</div>
-          <h2 className="display text-white" style={{ fontSize: "clamp(34px,4.6vw,64px)" }}>
+          <h2 className="display text-[#0A0A0A]" style={{ fontSize: "clamp(34px,4.6vw,64px)" }}>
             Über 40 Jahre.<br />Ein Weg.
           </h2>
         </div>
 
         <div className="relative">
-          <div className="absolute left-[72px] top-0 bottom-0 w-px bg-white/10 hidden lg:block" />
+          <div className="absolute left-[72px] top-0 bottom-0 w-px bg-[#0A0A0A]/10 hidden lg:block" />
           <div className="space-y-10">
             {timeline.map((t, i) => (
               <div
@@ -137,10 +137,10 @@ function Timeline() {
                 <div className="w-[72px] shrink-0 pt-1">
                   <span className="text-[13px] font-black text-[#C41230] tabular-nums">{t.year}</span>
                 </div>
-                <div className="relative lg:pl-8 flex-1 pb-10 border-b border-white/[0.07] last:border-0 last:pb-0">
+                <div className="relative lg:pl-8 flex-1 pb-10 border-b border-[#0A0A0A]/[0.10] last:border-0 last:pb-0">
                   <div className="absolute left-[-4px] top-1.5 w-2 h-2 rounded-full bg-[#C41230] hidden lg:block" />
-                  <h3 className="font-black text-white text-[17px] mb-2 uppercase tracking-tight">{t.title}</h3>
-                  <p className="text-white/50 text-[14px] leading-[1.7]">{t.body}</p>
+                  <h3 className="font-black text-[#0A0A0A] text-[17px] mb-2 uppercase tracking-tight">{t.title}</h3>
+                  <p className="text-[#0A0A0A]/55 text-[14px] leading-[1.7]">{t.body}</p>
                 </div>
               </div>
             ))}
@@ -155,7 +155,7 @@ function Values() {
   const ref = useRef<HTMLElement>(null);
   const v = useInView(ref as React.RefObject<HTMLElement>);
   return (
-    <section ref={ref} className="bg-[#F5F5F3] py-20 lg:py-28">
+    <section ref={ref} className="bg-white py-20 lg:py-28">
       <div className="max-w-[1320px] mx-auto px-6 lg:px-10">
         <div
           className="mb-14"

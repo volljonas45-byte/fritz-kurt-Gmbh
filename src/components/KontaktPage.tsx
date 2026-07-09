@@ -184,7 +184,7 @@ export default function KontaktPage() {
                   </div>
 
                   <label className="flex flex-col gap-1.5">
-                    <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/60">Leistung</span>
+                    <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#0A0A0A]/65">Leistung</span>
                     <select name="leistung" value={f.leistung} onChange={set} className={`${fieldCls} appearance-none`}>
                       <option value="" className="bg-white">Bitte wählen...</option>
                       <option className="bg-white">CAD/CAM</option>
@@ -196,7 +196,7 @@ export default function KontaktPage() {
                   </label>
 
                   <label className="flex flex-col gap-1.5">
-                    <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/60">Nachricht *</span>
+                    <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#0A0A0A]/65">Nachricht *</span>
                     <textarea name="nachricht" required rows={6} value={f.nachricht} onChange={set}
                       placeholder="Beschreiben Sie Ihr Projekt, Ihre Anforderungen oder Ihre Frage..."
                       className={`${fieldCls} resize-none`} />
@@ -220,26 +220,25 @@ export default function KontaktPage() {
       </section>
 
       {/* Google Maps */}
-      <section className="relative border-t border-white/[0.07] bg-[#0A0A0A]">
+      <section className="relative border-t border-[#0A0A0A]/[0.08] bg-[#F5F5F3]">
         {mapsOk ? (
           <iframe
             title="Standort Kurt Fritz GmbH & Co. KG – Ulmer Str. 5, 75179 Pforzheim"
             src="https://maps.google.com/maps?q=Ulmer%20Stra%C3%9Fe%205%2C%2075179%20Pforzheim&t=&z=15&ie=UTF8&iwloc=&output=embed"
             className="w-full h-[340px] lg:h-[460px] border-0"
-            style={{ filter: "invert(0.92) hue-rotate(180deg) brightness(0.95) contrast(0.9) grayscale(0.2)" }}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
             allowFullScreen
           />
         ) : (
-          <div className="h-[340px] lg:h-[460px] flex flex-col items-center justify-center text-center px-6 bg-[#0E0E0E]">
+          <div className="h-[340px] lg:h-[460px] flex flex-col items-center justify-center text-center px-6 bg-[#F5F5F3]">
             <span className="w-12 h-12 rounded-full bg-[#C41230] flex items-center justify-center mb-5">
               <svg viewBox="0 0 20 20" fill="white" className="w-5 h-5">
                 <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
               </svg>
             </span>
-            <h3 className="font-black text-white text-[18px] mb-2 uppercase tracking-tight">Google Maps</h3>
-            <p className="text-white/50 text-[14px] leading-[1.7] max-w-[420px] mb-6">
+            <h3 className="font-black text-[#0A0A0A] text-[18px] mb-2 uppercase tracking-tight">Google Maps</h3>
+            <p className="text-[#0A0A0A]/55 text-[14px] leading-[1.7] max-w-[420px] mb-6">
               Zum Anzeigen der Karte werden Daten an Google übertragen. Mit dem Laden
               akzeptieren Sie die Übertragung gemäß unserer Datenschutzerklärung.
             </p>
