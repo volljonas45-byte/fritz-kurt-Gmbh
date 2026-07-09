@@ -26,7 +26,7 @@ export default function Hero() {
         style={{ background: "radial-gradient(circle, rgba(196,18,48,0.10) 0%, transparent 62%)" }}
       />
 
-      <div className="relative z-10 max-w-[1320px] mx-auto px-6 lg:px-10 min-h-[100svh] grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-12 lg:gap-16 items-center pt-32 lg:pt-28 pb-16">
+      <div className="relative z-10 max-w-[1320px] mx-auto px-6 lg:px-10 min-h-[100svh] grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-12 lg:gap-14 items-center pt-32 lg:pt-28 pb-16">
 
         {/* Left: copy */}
         <div>
@@ -66,8 +66,8 @@ export default function Hero() {
         </div>
 
         {/* Right: real workshop photo */}
-        <div className="relative" style={r(0.35)}>
-          <div className="relative overflow-hidden rounded-[28px] shadow-[0_30px_80px_-30px_rgba(10,10,10,0.35)]" style={{ aspectRatio: "4/3.05" }}>
+        <div className="relative lg:-mr-2 xl:-mr-12" style={r(0.35)}>
+          <div className="relative overflow-hidden rounded-[28px] shadow-[0_34px_90px_-28px_rgba(10,10,10,0.42)]" style={{ aspectRatio: "4/3.35" }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={asset("/images/sondermaschinen.jpg")}
@@ -78,9 +78,9 @@ export default function Hero() {
           </div>
 
           {/* Floating stat badge */}
-          <div className="absolute -bottom-5 -left-3 lg:-left-6 bg-[#C41230] text-white rounded-2xl px-6 py-5 shadow-[0_20px_40px_-15px_rgba(196,18,48,0.6)]">
-            <div className="display leading-none" style={{ fontSize: "40px" }}>
-              40<span style={{ fontSize: "26px" }}>+</span>
+          <div className="absolute -bottom-6 -left-3 lg:-left-7 bg-[#C41230] text-white rounded-2xl px-7 py-6 shadow-[0_20px_40px_-15px_rgba(196,18,48,0.6)]">
+            <div className="display leading-none" style={{ fontSize: "46px" }}>
+              40<span style={{ fontSize: "30px" }}>+</span>
             </div>
             <div className="text-[10px] font-bold uppercase tracking-[0.2em] mt-1 opacity-90 leading-tight">
               Jahre<br />Präzision
